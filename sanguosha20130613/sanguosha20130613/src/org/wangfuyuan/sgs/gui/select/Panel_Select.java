@@ -233,7 +233,7 @@ public class Panel_Select extends JPanel {
 					Pane_ProxyPlayer pp = pps[i];
 					String id = pp.getPp().getId();
 					AbstractPlayer p = new Player(id);
-					list.add(0,p);
+					list.add(p);
 					System.out.println("Load "+p.getInfo().getName());
 				}
 				ModuleManagement.reset();
