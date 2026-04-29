@@ -341,12 +341,40 @@ class SanguoshaGame {
         }
 
         const card = this.selectedCards[0].card;
-        this.addMessage(`使用卡牌: ${card.name}`, 'system');
+        const cardIndex = this.selectedCards[0].index;
         
-        this.selectedCards.forEach(c => c.element.classList.remove('selected'));
-        this.selectedCards = [];
+        this.addMessage(`尝试使用卡牌: ${card.name}`, 'system');
+        
+        try {
+            const response = await fetch(`${this.apiBase}/game/action`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    action: 'useCard',
+                    card: card,
+                    cardIndex: cardIndex,
+                    playerIndex: 0
+                })
+            });
 
-        await this.loadGameState();
+            const result = await response.json();
+            
+            if (result.success) {
+                this.addMessage(`成功使用卡牌: ${card.name}`, 'system');
+                
+                this.selectedCards.forEach(c => c.element.classList.remove('selected'));
+                this.selectedCards = [];
+                
+                await this.loadGameState();
+            } else {
+                this.addMessage('使用卡牌失败: ' + result.message, 'system');
+            }
+        } catch (error) {
+            console.error('使用卡牌失败:', error);
+            this.addMessage('使用卡牌失败: ' + error.message, 'system');
+        }
     }
 
     async skipAction() {

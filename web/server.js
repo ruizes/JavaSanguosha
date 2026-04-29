@@ -114,6 +114,352 @@ function generateHandCards(count = 4) {
     return cards;
 }
 
+function handleCardUse(data) {
+    const playerIndex = data.playerIndex || 0;
+    const cardIndex = data.cardIndex;
+    const card = data.card;
+    
+    if (playerIndex < 0 || playerIndex >= gameState.players.length) {
+        return { success: false, message: '玩家索引无效' };
+    }
+    
+    const player = gameState.players[playerIndex];
+    
+    if (!player.handCards || player.handCards.length === 0) {
+        return { success: false, message: '没有手牌' };
+    }
+    
+    if (cardIndex < 0 || cardIndex >= player.handCards.length) {
+        return { success: false, message: '卡牌索引无效' };
+    }
+    
+    const cardToUse = player.handCards[cardIndex];
+    
+    if (!cardToUse) {
+        return { success: false, message: '卡牌不存在' };
+    }
+    
+    player.handCards.splice(cardIndex, 1);
+    player.handCardCount = player.handCards.length;
+    
+    const message = handleCardEffect(player, cardToUse, playerIndex);
+    
+    return { 
+        success: true, 
+        message: message,
+        usedCard: cardToUse
+    };
+}
+
+function handleCardEffect(player, card, playerIndex) {
+    let message = '';
+    
+    switch (card.type) {
+        case 1:
+            message = handleShaCard(player, card, playerIndex);
+            break;
+        case 2:
+            message = `[${player.name}] 使用了【闪】`;
+            gameState.messages.push(message);
+            break;
+        case 3:
+            message = handleTaoCard(player, card);
+            break;
+        case 10:
+            message = handleJueDouCard(player, card, playerIndex);
+            break;
+        case 90:
+            message = handleWuZhongShengYouCard(player, card);
+            break;
+        case 110:
+            message = handleGuoHeChaiQiaoCard(player, card, playerIndex);
+            break;
+        case 120:
+            message = handleShunShouQianYangCard(player, card, playerIndex);
+            break;
+        case 50:
+            message = handleTaoYuanJieYiCard(player, card);
+            break;
+        case 60:
+            message = handleWanJianQiFaCard(player, card, playerIndex);
+            break;
+        case 80:
+            message = handleNanManRuQinCard(player, card, playerIndex);
+            break;
+        default:
+            message = `[${player.name}] 使用了【${card.name}】`;
+            gameState.messages.push(message);
+    }
+    
+    return message;
+}
+
+function handleShaCard(player, card, playerIndex) {
+    const aliveEnemies = gameState.players.filter((p, i) => 
+        i !== playerIndex && !p.isDead
+    );
+    
+    if (aliveEnemies.length === 0) {
+        const message = `[${player.name}] 使用了【杀】，但没有目标`;
+        gameState.messages.push(message);
+        return message;
+    }
+    
+    const target = aliveEnemies[Math.floor(Math.random() * aliveEnemies.length)];
+    const targetIndex = gameState.players.indexOf(target);
+    
+    const needShan = Math.random() > 0.5;
+    
+    if (needShan) {
+        const message = `[${player.name}] 对 [${target.name}] 使用了【杀】，[${target.name}] 响应【闪】`;
+        gameState.messages.push(message);
+        return message;
+    } else {
+        target.curHP = Math.max(0, target.curHP - 1);
+        const message = `[${player.name}] 对 [${target.name}] 使用了【杀】，造成 1 点伤害！[${target.name}] 剩余血量: ${target.curHP}`;
+        gameState.messages.push(message);
+        
+        if (target.curHP <= 0) {
+            target.isDead = true;
+            const deathMessage = `[${target.name}] 阵亡了！`;
+            gameState.messages.push(deathMessage);
+            checkGameOver();
+        }
+        
+        return message;
+    }
+}
+
+function handleTaoCard(player, card) {
+    if (player.curHP < player.maxHP) {
+        player.curHP = Math.min(player.maxHP, player.curHP + 1);
+        const message = `[${player.name}] 使用了【桃】，恢复 1 点血量，当前血量: ${player.curHP}/${player.maxHP}`;
+        gameState.messages.push(message);
+        return message;
+    } else {
+        const message = `[${player.name}] 使用了【桃】，但血量已满`;
+        gameState.messages.push(message);
+        return message;
+    }
+}
+
+function handleJueDouCard(player, card, playerIndex) {
+    const aliveEnemies = gameState.players.filter((p, i) => 
+        i !== playerIndex && !p.isDead
+    );
+    
+    if (aliveEnemies.length === 0) {
+        const message = `[${player.name}] 使用了【决斗】，但没有目标`;
+        gameState.messages.push(message);
+        return message;
+    }
+    
+    const target = aliveEnemies[Math.floor(Math.random() * aliveEnemies.length)];
+    
+    const message = `[${player.name}] 对 [${target.name}] 使用了【决斗】！`;
+    gameState.messages.push(message);
+    
+    const playerWin = Math.random() > 0.5;
+    
+    if (playerWin) {
+        target.curHP = Math.max(0, target.curHP - 1);
+        const resultMessage = `[${target.name}] 决斗失败，受到 1 点伤害！剩余血量: ${target.curHP}`;
+        gameState.messages.push(resultMessage);
+        
+        if (target.curHP <= 0) {
+            target.isDead = true;
+            gameState.messages.push(`[${target.name}] 阵亡了！`);
+            checkGameOver();
+        }
+        
+        return message + ' ' + resultMessage;
+    } else {
+        player.curHP = Math.max(0, player.curHP - 1);
+        const resultMessage = `[${player.name}] 决斗失败，受到 1 点伤害！剩余血量: ${player.curHP}`;
+        gameState.messages.push(resultMessage);
+        
+        if (player.curHP <= 0) {
+            player.isDead = true;
+            gameState.messages.push(`[${player.name}] 阵亡了！`);
+            checkGameOver();
+        }
+        
+        return message + ' ' + resultMessage;
+    }
+}
+
+function handleWuZhongShengYouCard(player, card) {
+    const newCards = generateHandCards(2);
+    player.handCards.push(...newCards);
+    player.handCardCount = player.handCards.length;
+    
+    const message = `[${player.name}] 使用了【无中生有】，摸了 2 张牌！当前手牌数: ${player.handCardCount}`;
+    gameState.messages.push(message);
+    return message;
+}
+
+function handleGuoHeChaiQiaoCard(player, card, playerIndex) {
+    const aliveEnemiesWithCards = gameState.players.filter((p, i) => 
+        i !== playerIndex && !p.isDead && p.handCards && p.handCards.length > 0
+    );
+    
+    if (aliveEnemiesWithCards.length === 0) {
+        const message = `[${player.name}] 使用了【过河拆桥】，但没有可拆的目标`;
+        gameState.messages.push(message);
+        return message;
+    }
+    
+    const target = aliveEnemiesWithCards[Math.floor(Math.random() * aliveEnemiesWithCards.length)];
+    
+    if (target.handCards.length > 0) {
+        const removedCard = target.handCards.splice(Math.floor(Math.random() * target.handCards.length), 1)[0];
+        target.handCardCount = target.handCards.length;
+        
+        const message = `[${player.name}] 对 [${target.name}] 使用了【过河拆桥】，弃置了 [${target.name}] 的一张【${removedCard.name}】`;
+        gameState.messages.push(message);
+        return message;
+    }
+    
+    const message = `[${player.name}] 使用了【过河拆桥】`;
+    gameState.messages.push(message);
+    return message;
+}
+
+function handleShunShouQianYangCard(player, card, playerIndex) {
+    const aliveEnemiesWithCards = gameState.players.filter((p, i) => 
+        i !== playerIndex && !p.isDead && p.handCards && p.handCards.length > 0
+    );
+    
+    if (aliveEnemiesWithCards.length === 0) {
+        const message = `[${player.name}] 使用了【顺手牵羊】，但没有可牵的目标`;
+        gameState.messages.push(message);
+        return message;
+    }
+    
+    const target = aliveEnemiesWithCards[Math.floor(Math.random() * aliveEnemiesWithCards.length)];
+    
+    if (target.handCards.length > 0) {
+        const takenCard = target.handCards.splice(Math.floor(Math.random() * target.handCards.length), 1)[0];
+        target.handCardCount = target.handCards.length;
+        
+        player.handCards.push(takenCard);
+        player.handCardCount = player.handCards.length;
+        
+        const message = `[${player.name}] 对 [${target.name}] 使用了【顺手牵羊】，获得了一张【${takenCard.name}】`;
+        gameState.messages.push(message);
+        return message;
+    }
+    
+    const message = `[${player.name}] 使用了【顺手牵羊】`;
+    gameState.messages.push(message);
+    return message;
+}
+
+function handleTaoYuanJieYiCard(player, card) {
+    gameState.players.forEach(p => {
+        if (!p.isDead && p.curHP < p.maxHP) {
+            p.curHP = Math.min(p.maxHP, p.curHP + 1);
+        }
+    });
+    
+    const message = `[${player.name}] 使用了【桃园结义】，所有存活玩家各恢复 1 点血量！`;
+    gameState.messages.push(message);
+    return message;
+}
+
+function handleWanJianQiFaCard(player, card, playerIndex) {
+    const message = `[${player.name}] 使用了【万箭齐发】！`;
+    gameState.messages.push(message);
+    
+    gameState.players.forEach((p, i) => {
+        if (i !== playerIndex && !p.isDead) {
+            const needShan = Math.random() > 0.5;
+            
+            if (!needShan) {
+                p.curHP = Math.max(0, p.curHP - 1);
+                gameState.messages.push(`[${p.name}] 没有【闪】，受到 1 点伤害！剩余血量: ${p.curHP}`);
+                
+                if (p.curHP <= 0) {
+                    p.isDead = true;
+                    gameState.messages.push(`[${p.name}] 阵亡了！`);
+                }
+            } else {
+                gameState.messages.push(`[${p.name}] 响应了【闪】`);
+            }
+        }
+    });
+    
+    checkGameOver();
+    return message;
+}
+
+function handleNanManRuQinCard(player, card, playerIndex) {
+    const message = `[${player.name}] 使用了【南蛮入侵】！`;
+    gameState.messages.push(message);
+    
+    gameState.players.forEach((p, i) => {
+        if (i !== playerIndex && !p.isDead) {
+            const needSha = Math.random() > 0.5;
+            
+            if (!needSha) {
+                p.curHP = Math.max(0, p.curHP - 1);
+                gameState.messages.push(`[${p.name}] 没有【杀】，受到 1 点伤害！剩余血量: ${p.curHP}`);
+                
+                if (p.curHP <= 0) {
+                    p.isDead = true;
+                    gameState.messages.push(`[${p.name}] 阵亡了！`);
+                }
+            } else {
+                gameState.messages.push(`[${p.name}] 响应了【杀】`);
+            }
+        }
+    });
+    
+    checkGameOver();
+    return message;
+}
+
+function checkGameOver() {
+    const players = gameState.players;
+    
+    if (players.length === 0) return;
+    
+    const boss = players[0];
+    const alivePlayers = players.filter(p => !p.isDead);
+    
+    if (boss.isDead) {
+        const fanzeiAlive = players.some(p => p.identity === '反贼' && !p.isDead);
+        
+        if (fanzeiAlive) {
+            gameState.gameOver = true;
+            gameState.gameOverMessage = '反贼获胜！主公阵亡，反贼推翻了统治！';
+            gameState.messages.push('游戏结束：反贼获胜！');
+        } else {
+            const neijianAlive = players.some(p => p.identity === '内奸' && !p.isDead);
+            
+            if (neijianAlive && alivePlayers.length === 1) {
+                gameState.gameOver = true;
+                gameState.gameOverMessage = '内奸获胜！内奸成功清除了所有对手！';
+                gameState.messages.push('游戏结束：内奸获胜！');
+            } else {
+                gameState.gameOver = true;
+                gameState.gameOverMessage = '内奸/反贼获胜？主公阵亡但局势复杂。';
+                gameState.messages.push('游戏结束：主公阵亡！');
+            }
+        }
+        return;
+    }
+    
+    const fanzeiAlive = players.some(p => p.identity === '反贼' && !p.isDead);
+    const neijianAlive = players.some(p => p.identity === '内奸' && !p.isDead);
+    
+    if (!fanzeiAlive && !neijianAlive) {
+        gameState.gameOver = true;
+        gameState.gameOverMessage = '主公和忠臣获胜！所有反贼和内奸都被消灭了！';
+        gameState.messages.push('游戏结束：主公忠臣获胜！');
+    }
+}
+
 const server = http.createServer((req, res) => {
     const parsedUrl = url.parse(req.url, true);
     const pathname = parsedUrl.pathname;
@@ -237,8 +583,14 @@ function handleAPI(req, res, pathname, parsedUrl) {
         } else if (pathname === '/api/game/action' && req.method === 'POST') {
             try {
                 const data = JSON.parse(body || '{}');
-                gameState.messages.push(`执行动作: ${data.action || '未知'}`);
-                response = { success: true, message: '动作已接收' };
+                
+                if (data.action === 'useCard') {
+                    const result = handleCardUse(data);
+                    response = result;
+                } else {
+                    gameState.messages.push(`执行动作: ${data.action || '未知'}`);
+                    response = { success: true, message: '动作已接收' };
+                }
             } catch (e) {
                 response = { success: false, message: e.message };
             }
