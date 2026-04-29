@@ -31,43 +31,28 @@ import org.wangfuyuan.sgs.service.ModuleManagement;
 import org.wangfuyuan.sgs.util.ConfigFileReadUtil;
 import org.wangfuyuan.sgs.util.ImgUtil;
 
-/**
- * 选择武将人物的界面
- * 
- * @author user
- * 
- */
 public class Panel_Select extends JPanel {
 
 	private static final long serialVersionUID = -8505197231593797314L;
 	final int grid = 5;
-	//出战者
 	public static List<AbstractPlayer> list = new ArrayList<AbstractPlayer>();
-	// 背景图
 	BufferedImage bgimg = ImgUtil.getJpgImgByName("bg");
-	// 当前选择的边框
 	Border border = BorderFactory.createLineBorder(Color.green, 5);
-	// 显示区域
 	JPanel showPanel = new JPanel();
 	JScrollPane jsp;
-	// 选择区
 	MySelectPanel selectPanel = new MySelectPanel();
 	Pane_ProxyPlayer[] pps = new Pane_ProxyPlayer[5];
 	Pane_ProxyPlayer curPP;
-	// 选择游标
 	int index;
-	//按钮面板
-	ClickPanel cp1 = new ClickPanel("撤销",0);
-	ClickPanel cp2 = new ClickPanel("出战",1);
+	ClickPanel cp1 = new ClickPanel("Undo",0);
+	ClickPanel cp2 = new ClickPanel("Start",1);
 	
 	public Panel_Select() {
 		this.setSize(Const_UI.FRAME_WIDTH, Const_UI.FRAME_HEIGHT);
 		this.setLocation(0, 0);
 		this.setLayout(null);
-		// 可影响高度
 		showPanel.setPreferredSize(new Dimension(Const_UI.PROXYWIDTH * 5,
 				Const_UI.PROXYHEIGHT * 1));
-		//可影响宽度
 		showPanel.setLayout(new GridLayout(0, 7, 2, 2));
 		showPanel.setBackground(Color.black);
 		loadProxyPlayers();
@@ -79,9 +64,9 @@ public class Panel_Select extends JPanel {
 		jsp.setOpaque(false);
 		jsp.getVerticalScrollBar().setUnitIncrement(20);
 		jsp.getHorizontalScrollBar().setBlockIncrement(80);
-		TitledBorder tb = BorderFactory.createTitledBorder("点将台");
+		TitledBorder tb = BorderFactory.createTitledBorder("Select");
 		tb.setTitlePosition(TitledBorder.TOP);
-		Font font = new Font("楷体", Font.BOLD, 30);
+		Font font = new Font("Dialog", Font.BOLD, 30);
 		tb.setTitleFont(font);
 		tb.setTitleColor(Color.white);
 		jsp.setBorder(tb);
@@ -92,11 +77,10 @@ public class Panel_Select extends JPanel {
 		selectPanel.setSize(Const_UI.PROXYWIDTH * 6+20, Const_UI.PROXYHEIGHT + 50);
 		selectPanel.setLocation(10, jsp.getHeight() + 20);
 		selectPanel.setOpaque(false);
-		TitledBorder tb2 = BorderFactory.createTitledBorder("参战者");
+		TitledBorder tb2 = BorderFactory.createTitledBorder("Players");
 		tb2.setTitleFont(font);
 		tb2.setTitleColor(Color.white);
 		tb2.setBorder(null);
-		//selectPanel.setBorder(tb2);
 		selectPanel.setLayout(null);
 		for (int i = 0; i < pps.length; i++) {
 			pps[i] = new Pane_ProxyPlayer(null, this);
@@ -119,9 +103,6 @@ public class Panel_Select extends JPanel {
 		add(selectPanel);
 	}
 
-	/*
-	 * 绘制当前选择
-	 */
 	private void paintCurPP() {
 		for (Pane_ProxyPlayer pp : pps) {
 			pp.resetBorder();
@@ -129,9 +110,6 @@ public class Panel_Select extends JPanel {
 		pps[index].setBorder(border);
 	}
 
-	/*
-	 * 加载武将
-	 */
 	private void loadProxyPlayers() {
 		List<ProxyPlayer> list = ConfigFileReadUtil.getProxyPlayersFromXML();
 		for (int i = 0; i < list.size(); i++) {
@@ -141,24 +119,21 @@ public class Panel_Select extends JPanel {
 		}
 	}
 
-	/**
-	 * 绘制
-	 */
 	public void paintComponent(Graphics g) {
 		g.drawImage(bgimg, 0, 0, this.getWidth(), this.getHeight(), null);
 	}
 
-	/**
-	 * 选择1个
-	 */
 	public void selectOne(ProxyPlayer player) {
+		if (index == 0 && !"liubei".equals(player.getId())) {
+			javax.swing.JOptionPane.showMessageDialog(this, "First position (Lord) can only select LiuBei!", "Info", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+			return;
+		}
 		pps[index].setPp(player);
 		pps[index].repaint();
 		if (index < 4) {
 			index++;
 			paintCurPP();
 		} else {
-			// 开放确定
 			cp2.enbaleUse();
 		}
 	}
@@ -177,9 +152,6 @@ public class Panel_Select extends JPanel {
 		public void actionPerformed(ActionEvent e) {}
 	};
 
-	/**
-	 * 按钮面板
-	 */
 	class ClickPanel extends JPanel {
 		private static final long serialVersionUID = 6842906804807502608L;
 		JLabel text = new JLabel();
@@ -193,7 +165,7 @@ public class Panel_Select extends JPanel {
 		public ClickPanel(String name, int type) {
 			this.setSize(140, 60);
 			this.setCursor(new Cursor(Cursor.HAND_CURSOR));
-			Font f = new Font("楷体", Font.BOLD, 40);
+			Font f = new Font("Dialog", Font.BOLD, 40);
 			text.setFont(f);
 			text.setForeground(Color.white);
 			text.setText(name);
@@ -261,8 +233,8 @@ public class Panel_Select extends JPanel {
 					Pane_ProxyPlayer pp = pps[i];
 					String id = pp.getPp().getId();
 					AbstractPlayer p = new Player(id);
-					list.add(0,p);
-					System.out.println("加载"+p.getInfo().getName());
+					list.add(p);
+					System.out.println("Load "+p.getInfo().getName());
 				}
 				ModuleManagement.reset();
 				Frame_Main.me.loadMain();
@@ -270,9 +242,6 @@ public class Panel_Select extends JPanel {
 			
 		};
 
-		/*
-		 * 监听
-		 */
 		class MyClickListen extends MouseAdapter {
 
 			@Override

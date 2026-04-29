@@ -5,17 +5,13 @@ import javax.swing.SwingUtilities;
 import org.wangfuyuan.sgs.card.AbstractCard;
 import org.wangfuyuan.sgs.card.base.Card_Sha;
 import org.wangfuyuan.sgs.data.constant.Const_Game;
+import org.wangfuyuan.sgs.data.enums.Identity;
 import org.wangfuyuan.sgs.gui.main.Panel_Control;
 import org.wangfuyuan.sgs.gui.main.Panel_HandCards;
 import org.wangfuyuan.sgs.player.AbstractPlayer;
+import org.wangfuyuan.sgs.service.ViewManagement;
 import org.wangfuyuan.sgs.skills.SkillIF;
 
-/**
- * 刘备【激将】
- * 
- * @author user
- * 
- */
 public class LiuBei_JiJiang_Boss implements Runnable, SkillIF {
 	AbstractPlayer player;
 	Panel_Control pc;
@@ -27,16 +23,25 @@ public class LiuBei_JiJiang_Boss implements Runnable, SkillIF {
 
 	@Override
 	public void run() {
+		if (player.getState().getId() != Identity.ZHUGONG) {
+			ViewManagement.getInstance().printBattleMsg(player.getInfo().getName() + " is not Lord, cannot use JiJiang!");
+			synchronized (player.getProcess()) {
+				player.getState().setRes(0);
+				player.refreshView();
+				while (!player.getState().isRequest()) {
+					player.getProcess().notify();
+					break;
+				}
+			}
+			return;
+		}
 		pc = (Panel_Control) player.getPanel();
-		// 响应锁住出牌线程
 		if (player.getState().isRequest()) {
-			//player.getProcess().setSkilling(true);
 			isRequestUse = true;
 		}
 		SwingUtilities.invokeLater(ask);
 		while (true) {
 			if (player.getState().getRes() == Const_Game.OK) {
-				// 如果有同势力
 				for (AbstractPlayer p : player.getSameCountryPlayers()) {
 					if (p.getRequest().requestSha()) {
 						AbstractCard c = p.getState().getUsedCard().get(0);
@@ -44,7 +49,6 @@ public class LiuBei_JiJiang_Boss implements Runnable, SkillIF {
 						if (isRequestUse) {
 							player.getState().setRes(Const_Game.SHA);
 							try {
-								//暂停1秒确保信号被接受到
 								Thread.sleep(1000);
 							} catch (InterruptedException e) {
 								e.printStackTrace();
@@ -56,7 +60,6 @@ public class LiuBei_JiJiang_Boss implements Runnable, SkillIF {
 						break;
 					}
 				}
-				//没人出杀
 				if(isRequestUse){
 					player.getState().setRes(Const_Game.REDO);
 					return;
@@ -82,7 +85,7 @@ public class LiuBei_JiJiang_Boss implements Runnable, SkillIF {
 
 	@Override
 	public String getName() {
-		return "激将";
+		return "JiJiang";
 	}
 
 	@Override
@@ -104,7 +107,7 @@ public class LiuBei_JiJiang_Boss implements Runnable, SkillIF {
 			ph.unableToUseCard();
 			ph.disableClick();
 			ph.enableOKAndCancel();
-			if(!isRequestUse){				
+			if(!isRequestUse){
 				new Card_Sha().targetCheck(ph);
 			}
 		}
