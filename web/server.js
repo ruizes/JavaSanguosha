@@ -139,6 +139,11 @@ function handleCardUse(data) {
         return { success: false, message: '卡牌不存在' };
     }
     
+    const validation = validateCardUse(cardToUse, player, playerIndex);
+    if (!validation.canUse) {
+        return { success: false, message: validation.message };
+    }
+    
     player.handCards.splice(cardIndex, 1);
     player.handCardCount = player.handCards.length;
     
@@ -149,6 +154,65 @@ function handleCardUse(data) {
         message: message,
         usedCard: cardToUse
     };
+}
+
+const CARD_RULES = {
+    1: { name: '杀', canUse: true, needTarget: true, description: '出牌阶段使用，对攻击范围内的一名角色造成1点伤害' },
+    2: { name: '闪', canUse: false, needTarget: false, description: '不能主动使用，只能响应【杀】或【万箭齐发】' },
+    3: { name: '桃', canUse: true, needTarget: false, description: '出牌阶段使用，恢复1点血量' },
+    10: { name: '决斗', canUse: true, needTarget: true, description: '出牌阶段使用，与一名其他角色决斗' },
+    20: { name: '乐不思蜀', canUse: true, needTarget: true, description: '延时锦囊，出牌阶段对一名其他角色使用' },
+    30: { name: '借刀杀人', canUse: true, needTarget: true, description: '出牌阶段使用，让一名装备区有武器的角色对另一名角色使用【杀】' },
+    40: { name: '无懈可击', canUse: false, needTarget: false, description: '不能主动使用，只能响应锦囊牌' },
+    50: { name: '桃园结义', canUse: true, needTarget: false, description: '出牌阶段使用，所有存活角色各恢复1点血量' },
+    60: { name: '万箭齐发', canUse: true, needTarget: false, description: '出牌阶段使用，所有其他角色需要打出【闪】，否则受到1点伤害' },
+    70: { name: '闪电', canUse: true, needTarget: false, description: '延时锦囊，出牌阶段使用，放置在判定区' },
+    80: { name: '南蛮入侵', canUse: true, needTarget: false, description: '出牌阶段使用，所有其他角色需要打出【杀】，否则受到1点伤害' },
+    90: { name: '无中生有', canUse: true, needTarget: false, description: '出牌阶段使用，摸2张牌' },
+    100: { name: '五谷丰登', canUse: true, needTarget: false, description: '出牌阶段使用，所有存活角色各选择一张牌' },
+    110: { name: '过河拆桥', canUse: true, needTarget: true, description: '出牌阶段使用，弃置一名其他角色的一张牌' },
+    120: { name: '顺手牵羊', canUse: true, needTarget: true, description: '出牌阶段使用，获得距离1以内的一名角色的一张牌' }
+};
+
+function validateCardUse(card, player, playerIndex) {
+    const rule = CARD_RULES[card.type];
+    
+    if (!rule) {
+        return { canUse: false, message: `未知的卡牌类型: ${card.type}` };
+    }
+    
+    if (!rule.canUse) {
+        return { 
+            canUse: false, 
+            message: `【${card.name}】${rule.description}，不能主动使用！` 
+        };
+    }
+    
+    if (card.type === 1) {
+        if (!player.shaCountThisTurn) {
+            player.shaCountThisTurn = 0;
+        }
+        
+        if (player.shaCountThisTurn >= 1) {
+            return { 
+                canUse: false, 
+                message: '本回合已经使用过【杀】了！' 
+            };
+        }
+        
+        player.shaCountThisTurn++;
+    }
+    
+    if (card.type === 3) {
+        if (player.curHP >= player.maxHP) {
+            return { 
+                canUse: false, 
+                message: '血量已满，不需要使用【桃】！' 
+            };
+        }
+    }
+    
+    return { canUse: true, message: '' };
 }
 
 function handleCardEffect(player, card, playerIndex) {
