@@ -1,0 +1,578 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', 'SimHei', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    color: #fff;
+}
+
+#app {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.game-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 10px;
+    border: 2px solid #d4af37;
+}
+
+.game-header h1 {
+    font-size: 2.5em;
+    color: #ffd700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.game-info {
+    margin-top: 10px;
+    font-size: 1.1em;
+    color: #ffd700;
+}
+
+.screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 600px;
+}
+
+.screen.hidden {
+    display: none;
+}
+
+.select-container {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 15px;
+    padding: 30px;
+    max-width: 1000px;
+    width: 100%;
+    border: 2px solid #d4af37;
+}
+
+.select-container h2 {
+    text-align: center;
+    color: #ffd700;
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.select-tip {
+    text-align: center;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.character-filter {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 20px;
+    border: 2px solid #d4af37;
+    background: transparent;
+    color: #ffd700;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1em;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #d4af37;
+    color: #000;
+}
+
+.character-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.character-card {
+    background: rgba(50, 50, 80, 0.8);
+    border: 2px solid #555;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.character-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffd700;
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+}
+
+.character-card.selected {
+    border-color: #00ff00;
+    background: rgba(0, 255, 0, 0.1);
+}
+
+.character-card .avatar {
+    width: 80px;
+    height: 100px;
+    background: #333;
+    border-radius: 5px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.character-card .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.character-card .name {
+    font-size: 1.1em;
+    color: #ffd700;
+    margin-bottom: 5px;
+}
+
+.character-card .country {
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+.country-WEI {
+    border-left: 4px solid #4169e1;
+}
+
+.country-SHU {
+    border-left: 4px solid #32cd32;
+}
+
+.country-WU {
+    border-left: 4px solid #3cb371;
+}
+
+.country-QUN {
+    border-left: 4px solid #ffa500;
+}
+
+.selected-characters {
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.selected-characters h3 {
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+.selected-list {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    min-height: 50px;
+}
+
+.selected-item {
+    background: rgba(0, 255, 0, 0.2);
+    border: 1px solid #00ff00;
+    border-radius: 20px;
+    padding: 5px 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.selected-item .index {
+    background: #00ff00;
+    color: #000;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    padding: 12px 40px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #000;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+}
+
+.btn-secondary {
+    background: rgba(100, 100, 100, 0.5);
+    color: #fff;
+    border: 1px solid #666;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: rgba(100, 100, 100, 0.8);
+}
+
+.battlefield {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+}
+
+.player-row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.player-card {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid #555;
+    border-radius: 10px;
+    padding: 15px;
+    width: 200px;
+    transition: all 0.3s;
+}
+
+.player-card.main-player {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.player-card.opponent {
+    opacity: 0.9;
+}
+
+.player-card:hover {
+    transform: scale(1.02);
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.player-avatar {
+    width: 50px;
+    height: 60px;
+    background: #333;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.player-details {
+    flex: 1;
+}
+
+.player-name {
+    font-size: 1.1em;
+    color: #ffd700;
+    font-weight: bold;
+}
+
+.player-identity {
+    font-size: 0.9em;
+    color: #aaa;
+}
+
+.player-hp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hp-bar {
+    flex: 1;
+    height: 15px;
+    background: #333;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ff4444, #ff8800);
+    transition: width 0.3s;
+}
+
+.hp-text {
+    font-size: 0.9em;
+    color: #ff6666;
+    min-width: 40px;
+}
+
+.center-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    padding: 20px;
+    min-height: 150px;
+}
+
+.deck-pile,
+.discard-pile {
+    text-align: center;
+}
+
+.card-back {
+    width: 80px;
+    height: 110px;
+    background: linear-gradient(135deg, #8b4513, #654321);
+    border: 3px solid #d4af37;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffd700;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.deck-pile span,
+.discard-pile span {
+    color: #aaa;
+    font-size: 0.9em;
+}
+
+.game-message {
+    flex: 1;
+    max-width: 400px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    color: #ffd700;
+    font-size: 1.1em;
+}
+
+.hand-cards-area {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    min-height: 180px;
+}
+
+.hand-cards {
+    display: flex;
+    gap: -30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hand-card {
+    width: 100px;
+    height: 140px;
+    background: linear-gradient(135deg, #fff, #f0f0f0);
+    border: 2px solid #333;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    color: #000;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+}
+
+.hand-card:hover {
+    transform: translateY(-20px);
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hand-card.selected {
+    transform: translateY(-30px);
+    border-color: #ffd700;
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+}
+
+.hand-card .card-color {
+    font-size: 0.8em;
+    margin-bottom: 2px;
+}
+
+.hand-card .card-number {
+    font-size: 1.2em;
+    font-weight: bold;
+    text-align: center;
+}
+
+.hand-card .card-name {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1em;
+    font-weight: bold;
+    text-align: center;
+}
+
+.hand-card.red {
+    border-color: #ff0000;
+    color: #ff0000;
+}
+
+.hand-card.black {
+    border-color: #000;
+    color: #000;
+}
+
+.action-area {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+}
+
+.btn-action {
+    padding: 10px 30px;
+    font-size: 1em;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #4a90d9, #357abd);
+    color: #fff;
+}
+
+.btn-action:hover:not(:disabled) {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(74, 144, 217, 0.4);
+}
+
+.message-panel {
+    width: 300px;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    padding: 15px;
+    border: 2px solid #555;
+}
+
+.message-panel h3 {
+    color: #ffd700;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.message-log {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.message-item {
+    padding: 5px 0;
+    border-bottom: 1px solid #333;
+    font-size: 0.9em;
+    color: #ccc;
+}
+
+.message-item.system {
+    color: #ffd700;
+}
+
+.message-item.damage {
+    color: #ff6666;
+}
+
+.message-item.heal {
+    color: #66ff66;
+}
+
+.game-over-container {
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid #ffd700;
+    border-radius: 20px;
+    padding: 50px;
+    text-align: center;
+}
+
+.game-over-container h2 {
+    font-size: 2.5em;
+    color: #ffd700;
+    margin-bottom: 20px;
+}
+
+.game-over-container p {
+    font-size: 1.3em;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d4af37;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #ffd700;
+}
+
+@media (max-width: 1200px) {
+    .character-list {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+    
+    .player-card {
+        width: 160px;
+    }
+    
+    .hand-card {
+        width: 80px;
+        height: 110px;
+    }
+}
