@@ -1,0 +1,113 @@
+package org.wangfuyuan.sgs.family;
+
+public class FamilyStrings {
+    public static final String FAMILY_LEADER = "\u65cf\u957f";
+    public static final String FAMILY_ELDER = "\u65cf\u8001";
+    public static final String FAMILY_MEMBER = "\u6210\u5458";
+    public static final String SYSTEM = "\u7cfb\u7edf";
+    public static final String ONLINE = "\u5728\u7ebf";
+    public static final String OFFLINE = "\u79bb\u7ebf";
+    public static final String NO_FAMILY = "\u6682\u65e0\u5bb6\u65cf";
+    public static final String FAMILY_LIST = "\u5bb6\u65cf\u5217\u8868";
+    public static final String MY_FAMILY = "\u6211\u7684\u5bb6\u65cf";
+    public static final String CREATE_FAMILY = "\u521b\u5efa\u5bb6\u65cf";
+    public static final String FAMILY_CHAT = "\u5bb6\u65cf\u804a\u5929";
+    public static final String FAMILY_NAME = "\u5bb6\u65cf\u540d\u79f0";
+    public static final String FAMILY_LEVEL = "\u5bb6\u65cf\u7b49\u7ea7";
+    public static final String LEADER = "\u65cf\u957f";
+    public static final String MEMBER_COUNT = "\u6210\u5458\u6570";
+    public static final String WIN_RATE = "\u80dc\u7387";
+    public static final String MEMBER_NAME = "\u6210\u5458\u540d\u79f0";
+    public static final String POSITION = "\u804c\u4f4d";
+    public static final String CONTRIBUTION = "\u8d21\u732e\u503c";
+    public static final String STATUS = "\u72b6\u6001";
+    public static final String REFRESH = "\u5237\u65b0\u5217\u8868";
+    public static final String JOIN_FAMILY = "\u7533\u8bf7\u52a0\u5165";
+    public static final String LEAVE_FAMILY = "\u79bb\u5f00\u5bb6\u65cf";
+    public static final String PROMOTE = "\u63d0\u62d4\u4e3a\u65cf\u8001";
+    public static final String DEMOTE = "\u964d\u4e3a\u6210\u5458";
+    public static final String START_BATTLE = "\u53d1\u8d77\u5bb6\u65cf\u6218";
+    public static final String CREATE_NEW_FAMILY = "\u521b\u5efa\u65b0\u5bb6\u65cf";
+    public static final String INPUT_FAMILY_NAME = "\u5bb6\u65cf\u540d\u79f0\uff1a";
+    public static final String CREATE_NOTE = "\uff08\u6ce8\u610f\uff1a\u521b\u5efa\u5bb6\u65cf\u540e\u60a8\u5c06\u6210\u4e3a\u65cf\u957f\uff09";
+    public static final String CREATE_BTN = "\u521b\u5efa\u5bb6\u65cf";
+    public static final String SEND = "\u53d1\u9001";
+    public static final String NO_FAMILY_HINT = "\u60a8\u8fd8\u6ca1\u6709\u52a0\u5165\u4efb\u4f55\u5bb6\u65cf\uff0c\u8bf7\u5148\u52a0\u5165\u6216\u521b\u5efa\u4e00\u4e2a\u5bb6\u65cf\u3002\n";
+    public static final String FAMILY_SYSTEM = "\u5bb6\u65cf\u7cfb\u7edf";
+    public static final String BACK_TO_GAME = "\u8fd4\u56de\u6e38\u620f";
+    public static final String SONG_FONT = "\u5b8b\u4f53";
+    
+    public static final String FAMILY_1 = "\u4e09\u56fd\u82f1\u8c6a";
+    public static final String FAMILY_2 = "\u8700\u6c49\u5fe0\u4e49";
+    public static final String FAMILY_3 = "\u6c5f\u4e1c\u9738\u4e1a";
+    public static final String FAMILY_4 = "\u4e71\u4e16\u7fa4\u96c4";
+    
+    public static final String CAOCAO = "\u66f9\u64cd";
+    public static final String XIAHOUDUN = "\u590f\u4faf\u6084";
+    public static final String SIMAYI = "\u53f8\u9a6c\u6bc5";
+    public static final String GUOJIA = "\u90ed\u5609";
+    public static final String LIUBEI = "\u5218\u5907";
+    public static final String GUANYU = "\u5173\u7fbd";
+    public static final String ZHANGFEI = "\u5f20\u98de";
+    public static final String ZHUGELIANG = "\u8bf8\u845b\u4eae";
+    public static final String ZHAOYUN = "\u8d75\u4e91";
+    public static final String SUNQUAN = "\u5b59\u6743";
+    public static final String ZHOUYU = "\u5468\u745c";
+    public static final String GANNING = "\u7518\u5b81";
+    public static final String LUBU = "\u5415\u5e03";
+    public static final String DIAOCHAN = "\u8c82\u8749";
+    public static final String HUATUO = "\u534e\u4ed7";
+    
+    public static final String WELCOME_FAMILY1 = "\u6b22\u8fce\u5927\u5bb6\u52a0\u5165\u4e09\u56fd\u82f1\u8c6a\u5bb6\u65cf\uff01";
+    public static final String WELCOME_FAMILY2 = "\u590f\u4faf\u6084\uff1a\u65cf\u957f\u597d\uff0c\u6211\u6765\u52a9\u4f60\u4e00\u7edf\u5929\u4e0b\uff01";
+    public static final String LEVEL_UP_NOTE = "\u5bb6\u65cf\u7b49\u7ea7\u5347\u7ea7\u52302\u7ea7\uff0c\u6210\u5458\u4e0a\u9650\u589e\u52a0\u523025\u4eba";
+    public static final String HANSHI_NOTE = "\u6c49\u5ba4\u4e2d\u5174\uff0c\u4eba\u4eba\u6709\u8d23\uff01";
+    public static final String GUANYU_NOTE = "\u67d0\u613f\u6548\u72ac\u9a6c\u4e4b\u52b3\uff01";
+    public static final String ZHANGFEI_NOTE = "\u5b54\u4e5f\u4e00\u6837\uff01";
+    public static final String JIANGDONG_NOTE = "\u6c5f\u4e1c\u9738\u4e1a\uff0c\u9700\u8981\u5927\u5bb6\u5171\u540c\u7ecf\u8425\uff01";
+    public static final String ZHOUYU_NOTE = "\u65e2\u751f\u745c\uff0c\u4f55\u751f\u4eae...";
+    public static final String LUBU_NOTE = "\u4eba\u4e2d\u5415\u5e03\uff0c\u9a6c\u4e2d\u8d64\u5154\uff01";
+    
+    public static final String FAMILY_INIT = "\u9ed8\u8ba4\u5bb6\u65cf\u521d\u59cb\u5316\u5b8c\u6210\uff0c\u5171\u521b\u5efa ";
+    public static final String FAMILY_COUNT_SUFFIX = " \u4e2a\u5bb6\u65cf";
+    
+    public static final String BATTLE_START = "\u5bb6\u65cf\u6218\u5f00\u59cb\uff01";
+    public static final String BATTLE_START_PREFIX = "\u5bb6\u65cf\u6218\u7ed3\u679c\uff1a\n\n";
+    public static final String WINNER_PREFIX = "\n\u83b7\u80dc\u5bb6\u65cf\uff1a";
+    public static final String BATTLE_START_TAG = "\n=== \u6218\u6597\u5f00\u59cb ===\n";
+    public static final String POWER = " \u6218\u529b: ";
+    public static final String ROLL = " \u6295\u63b7: ";
+    public static final String WIN = " \u83b7\u80dc\u4e86\uff01";
+    public static final String BATTLE_END_TAG = "\n=== \u6218\u6597\u7ed3\u675f ===\n";
+    public static final String VS = " VS ";
+    
+    public static final String SELECT_FAMILY_TO_CHALLENGE = "\u9009\u62e9\u8981\u6311\u6218\u7684\u5bb6\u65cf\uff1a";
+    public static final String START_FAMILY_BATTLE_TITLE = "\u53d1\u8d77\u5bb6\u65cf\u6218";
+    public static final String NO_OTHER_FAMILY = "\u6ca1\u6709\u5176\u4ed6\u5bb6\u65cf\u53ef\u4ee5\u6311\u6218\uff01";
+    public static final String PLEASE_SELECT_MEMBER = "\u8bf7\u5148\u9009\u62e9\u4e00\u4e2a\u6210\u5458\uff01";
+    public static final String ALREADY_ELDER_OR_LEADER = "\u8be5\u6210\u5458\u5df2\u7ecf\u662f\u65cf\u8001\u6216\u65cf\u957f\uff01";
+    public static final String PROMOTE_SUCCESS = "\u63d0\u62d4\u6210\u529f\uff01";
+    public static final String PROMOTE_FAILED = "\u63d0\u62d4\u5931\u8d25\uff01\u60a8\u6ca1\u6709\u6743\u9650";
+    public static final String ALREADY_NORMAL_MEMBER = "\u8be5\u6210\u5458\u5df2\u7ecf\u662f\u666e\u901a\u6210\u5458\uff01";
+    public static final String DEMOTE_SUCCESS = "\u964d\u804c\u6210\u529f\uff01";
+    public static final String DEMOTE_FAILED = "\u964d\u804c\u5931\u8d25\uff01\u60a8\u6ca1\u6709\u6743\u9650";
+    public static final String CONFIRM_LEAVE = "\u786e\u5b9a\u8981\u79bb\u5f00\u5bb6\u65cf\u5417\uff1f";
+    public static final String CONFIRM = "\u786e\u8ba4";
+    public static final String LEFT_FAMILY = "\u5df2\u79bb\u5f00\u5bb6\u65cf";
+    public static final String LEAVE_FAILED = "\u79bb\u5f00\u5931\u8d25\uff01\u65cf\u957f\u4e0d\u80fd\u79bb\u5f00\u5bb6\u65cf";
+    public static final String PLEASE_SELECT_FAMILY = "\u8bf7\u5148\u9009\u62e9\u4e00\u4e2a\u5bb6\u65cf\uff01";
+    public static final String ALREADY_IN_FAMILY = "\u60a8\u5df2\u7ecf\u52a0\u5165\u4e86\u5bb6\u65cf\uff01";
+    public static final String JOIN_SUCCESS_PREFIX = "\u6210\u529f\u52a0\u5165\u5bb6\u65cf\uff1a";
+    public static final String JOIN_FAILED = "\u52a0\u5165\u5bb6\u65cf\u5931\u8d25\uff01";
+    public static final String PLEASE_INPUT_FAMILY_NAME = "\u8bf7\u8f93\u5165\u5bb6\u65cf\u540d\u79f0\uff01";
+    public static final String FAMILY_NAME_LENGTH = "\u5bb6\u65cf\u540d\u79f0\u957f\u5ea6\u5fc5\u987b\u57282-10\u4e2a\u5b57\u7b26\u4e4b\u95f4\uff01";
+    public static final String CANNOT_CREATE_FAMILY = "\u60a8\u5df2\u7ecf\u52a0\u5165\u4e86\u5bb6\u65cf\uff0c\u4e0d\u80fd\u518d\u521b\u5efa\u65b0\u5bb6\u65cf\uff01";
+    public static final String CREATE_SUCCESS_PREFIX = "\u6210\u529f\u521b\u5efa\u5bb6\u65cf\uff1a";
+    public static final String CREATE_FAILED = "\u521b\u5efa\u5bb6\u65cf\u5931\u8d25\uff01\u5bb6\u65cf\u540d\u79f0\u53ef\u80fd\u5df2\u5b58\u5728";
+    public static final String ALREADY_JOINED = "(\u5df2\u52a0\u5165)";
+    
+    public static final String TIP = "\u63d0\u793a";
+    public static final String SUCCESS = "\u6210\u529f";
+    public static final String ERROR = "\u9519\u8bef";
+    public static final String WARNING = "\u8b66\u544a";
+}

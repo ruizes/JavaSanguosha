@@ -21,7 +21,7 @@ public class Family {
     public Family(String familyId, String familyName, String creatorId, String creatorName) {
         this.familyId = familyId;
         this.familyName = familyName;
-        this.description = "欢迎加入" + familyName + "！";
+        this.description = "???????" + familyName + "??";
         this.createTime = new Date();
         this.level = 1;
         this.exp = 0;
@@ -47,7 +47,7 @@ public class Family {
         }
         FamilyMember newMember = new FamilyMember(playerId, playerName, FamilyRole.MEMBER);
         members.add(newMember);
-        chatRoom.addMessage("系统", playerName + "加入了家族！");
+        chatRoom.addMessage("??", playerName + "????????壡");
         return true;
     }
 
@@ -58,7 +58,7 @@ public class Family {
                 if (member.isLeader()) {
                     return false;
                 }
-                chatRoom.addMessage("系统", member.getPlayerName() + "离开了家族");
+                chatRoom.addMessage("??", member.getPlayerName() + "???????");
                 members.remove(i);
                 return true;
             }
@@ -70,7 +70,7 @@ public class Family {
         for (FamilyMember member : members) {
             if (member.getPlayerId().equals(playerId)) {
                 member.setRole(newRole);
-                chatRoom.addMessage("系统", member.getPlayerName() + "的职位已变更为" + newRole.getName());
+                chatRoom.addMessage("??", member.getPlayerName() + "???λ??????" + newRole.getName());
                 return true;
             }
         }
@@ -126,7 +126,7 @@ public class Family {
             level++;
             exp -= expNeeded;
             maxMembers += 5;
-            chatRoom.addMessage("系统", "家族升级到" + level + "级！成员上限增加到" + maxMembers + "人");
+            chatRoom.addMessage("??", "??????????" + level + "????????????????" + maxMembers + "??");
         }
     }
 
@@ -240,3 +240,4 @@ public class Family {
         return members.size();
     }
 }
+

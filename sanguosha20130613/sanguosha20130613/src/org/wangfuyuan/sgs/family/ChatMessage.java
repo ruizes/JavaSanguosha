@@ -68,7 +68,7 @@ public class ChatMessage {
     public String toString() {
         String timeStr = String.format("%tH:%tM", sendTime, sendTime);
         if (isSystemMessage) {
-            return "[" + timeStr + "] [ϵͳ] " + content;
+            return "[" + timeStr + "] [\u7cfb\u7edf] " + content;
         } else {
             return "[" + timeStr + "] " + senderName + ": " + content;
         }

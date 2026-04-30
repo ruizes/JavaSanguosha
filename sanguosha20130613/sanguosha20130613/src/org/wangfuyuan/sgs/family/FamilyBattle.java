@@ -34,7 +34,7 @@ public class FamilyBattle {
         }
         this.startTime = new Date();
         this.status = BattleStatus.IN_PROGRESS;
-        addLog("家族战开始！" + team1.getFamilyName() + " VS " + team2.getFamilyName());
+        addLog("??????????" + team1.getFamilyName() + " VS " + team2.getFamilyName());
     }
 
     public void simulateBattle() {
@@ -42,29 +42,29 @@ public class FamilyBattle {
             return;
         }
 
-        addLog("=== 战斗开始 ===");
+        addLog("=== ?????? ===");
         
         int team1Power = calculatePower(team1);
         int team2Power = calculatePower(team2);
 
-        addLog(team1.getFamilyName() + " 战力: " + team1Power);
-        addLog(team2.getFamilyName() + " 战力: " + team2Power);
+        addLog(team1.getFamilyName() + " ???: " + team1Power);
+        addLog(team2.getFamilyName() + " ???: " + team2Power);
 
         Random random = new Random();
         int team1Roll = team1Power + random.nextInt(100);
         int team2Roll = team2Power + random.nextInt(100);
 
-        addLog(team1.getFamilyName() + " 投掷: " + team1Roll);
-        addLog(team2.getFamilyName() + " 投掷: " + team2Roll);
+        addLog(team1.getFamilyName() + " ???: " + team1Roll);
+        addLog(team2.getFamilyName() + " ???: " + team2Roll);
 
         if (team1Roll >= team2Roll) {
             winnerFamilyId = team1.getFamilyId();
             winnerFamilyName = team1.getFamilyName();
-            addLog(team1.getFamilyName() + " 获胜！");
+            addLog(team1.getFamilyName() + " ??????");
         } else {
             winnerFamilyId = team2.getFamilyId();
             winnerFamilyName = team2.getFamilyName();
-            addLog(team2.getFamilyName() + " 获胜！");
+            addLog(team2.getFamilyName() + " ??????");
         }
 
         endBattle();
@@ -84,7 +84,7 @@ public class FamilyBattle {
     private void endBattle() {
         this.endTime = new Date();
         this.status = BattleStatus.FINISHED;
-        addLog("=== 战斗结束 ===");
+        addLog("=== ??????? ===");
     }
 
     private void addLog(String message) {
@@ -163,3 +163,4 @@ public class FamilyBattle {
         this.battleLog = battleLog;
     }
 }
+

@@ -1,9 +1,9 @@
 package org.wangfuyuan.sgs.family;
 
 public enum FamilyRole {
-    LEADER("族长", 3),
-    ELDER("族老", 2),
-    MEMBER("成员", 1);
+    LEADER("\u65cf\u957f", 3),
+    ELDER("\u65cf\u8001", 2),
+    MEMBER("\u6210\u5458", 1);
 
     private String name;
     private int level;
