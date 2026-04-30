@@ -36,7 +36,7 @@ import org.wangfuyuan.sgs.util.ConfigFileReadUtil;
 import org.wangfuyuan.sgs.util.ImgUtil;
 
 /**
- * ѡ���佫����Ľ���
+ * ????��????????
  * 
  * @author user
  * 
@@ -45,25 +45,25 @@ public class Panel_Select extends JPanel {
 
 	private static final long serialVersionUID = -8505197231593797314L;
 	final int grid = 5;
-	//��ս��
+	//?????
 	public static List<AbstractPlayer> list = new ArrayList<AbstractPlayer>();
-	// ����ͼ
+	// ?????
 	BufferedImage bgimg = ImgUtil.getJpgImgByName("bg");
-	// ��ǰѡ��ı߿�
+	// ?????????
 	Border border = BorderFactory.createLineBorder(Color.green, 5);
-	// ��ʾ����
+	// ???????
 	JPanel showPanel = new JPanel();
 	JScrollPane jsp;
-	// ѡ����
+	// ?????
 	MySelectPanel selectPanel = new MySelectPanel();
 	Pane_ProxyPlayer[] pps = new Pane_ProxyPlayer[5];
 	Pane_ProxyPlayer curPP;
-	// ѡ���α�
+	// ????��?
 	int index;
-	//��ť���
-	ClickPanel cp1 = new ClickPanel("����",0);
-	ClickPanel cp2 = new ClickPanel("��ս",1);
-	// ����ϵͳť
+	//??????
+	ClickPanel cp1 = new ClickPanel("????",0);
+	ClickPanel cp2 = new ClickPanel("???",1);
+	// ???????
 	JButton familyBtn;
 	JButton backBtn;
 	Panel_FamilyMain familyPanel;
@@ -73,10 +73,10 @@ public class Panel_Select extends JPanel {
 		this.setSize(Const_UI.FRAME_WIDTH, Const_UI.FRAME_HEIGHT);
 		this.setLocation(0, 0);
 		this.setLayout(null);
-		// ��Ӱ��߶�
+		// ???????
 		showPanel.setPreferredSize(new Dimension(Const_UI.PROXYWIDTH * 5,
 				Const_UI.PROXYHEIGHT * 1));
-		//��Ӱ�����
+		//????????
 		showPanel.setLayout(new GridLayout(0, 7, 2, 2));
 		showPanel.setBackground(Color.black);
 		loadProxyPlayers();
@@ -88,9 +88,9 @@ public class Panel_Select extends JPanel {
 		jsp.setOpaque(false);
 		jsp.getVerticalScrollBar().setUnitIncrement(20);
 		jsp.getHorizontalScrollBar().setBlockIncrement(80);
-		TitledBorder tb = BorderFactory.createTitledBorder("�㽫̨");
+		TitledBorder tb = BorderFactory.createTitledBorder("???");
 		tb.setTitlePosition(TitledBorder.TOP);
-		Font font = new Font("����", Font.BOLD, 30);
+		Font font = new Font("????", Font.BOLD, 30);
 		tb.setTitleFont(font);
 		tb.setTitleColor(Color.white);
 		jsp.setBorder(tb);
@@ -101,7 +101,7 @@ public class Panel_Select extends JPanel {
 		selectPanel.setSize(Const_UI.PROXYWIDTH * 6+20, Const_UI.PROXYHEIGHT + 50);
 		selectPanel.setLocation(10, jsp.getHeight() + 20);
 		selectPanel.setOpaque(false);
-		TitledBorder tb2 = BorderFactory.createTitledBorder("��ս��");
+		TitledBorder tb2 = BorderFactory.createTitledBorder("?????");
 		tb2.setTitleFont(font);
 		tb2.setTitleColor(Color.white);
 		tb2.setBorder(null);
@@ -131,9 +131,9 @@ public class Panel_Select extends JPanel {
 	}
 
 	private void initFamilySystem() {
-		Font btnFont = new Font("宋体", Font.BOLD, 18);
+		Font btnFont = new Font("����", Font.BOLD, 18);
 
-		familyBtn = new JButton("家族系统");
+		familyBtn = new JButton("����ϵͳ");
 		familyBtn.setFont(btnFont);
 		familyBtn.setForeground(Color.WHITE);
 		familyBtn.setBackground(new Color(80, 120, 200));
@@ -148,7 +148,7 @@ public class Panel_Select extends JPanel {
 		});
 		add(familyBtn);
 
-		backBtn = new JButton("返回游戏");
+		backBtn = new JButton("������Ϸ");
 		backBtn.setFont(btnFont);
 		backBtn.setForeground(Color.WHITE);
 		backBtn.setBackground(new Color(200, 80, 80));
@@ -191,7 +191,7 @@ public class Panel_Select extends JPanel {
 	}
 
 	/*
-	 * ���Ƶ�ǰѡ��
+	 * ?????????
 	 */
 	private void paintCurPP() {
 		for (Pane_ProxyPlayer pp : pps) {
@@ -201,7 +201,7 @@ public class Panel_Select extends JPanel {
 	}
 
 	/*
-	 * �����佫
+	 * ?????��
 	 */
 	private void loadProxyPlayers() {
 		List<ProxyPlayer> list = ConfigFileReadUtil.getProxyPlayersFromXML();
@@ -213,14 +213,14 @@ public class Panel_Select extends JPanel {
 	}
 
 	/**
-	 * ����
+	 * ????
 	 */
 	public void paintComponent(Graphics g) {
 		g.drawImage(bgimg, 0, 0, this.getWidth(), this.getHeight(), null);
 	}
 
 	/**
-	 * ѡ��1��
+	 * ???1??
 	 */
 	public void selectOne(ProxyPlayer player) {
 		pps[index].setPp(player);
@@ -229,7 +229,7 @@ public class Panel_Select extends JPanel {
 			index++;
 			paintCurPP();
 		} else {
-			// ����ȷ��
+			// ???????
 			cp2.enbaleUse();
 		}
 	}
@@ -249,7 +249,7 @@ public class Panel_Select extends JPanel {
 	};
 
 	/**
-	 * ��ť���
+	 * ??????
 	 */
 	class ClickPanel extends JPanel {
 		private static final long serialVersionUID = 6842906804807502608L;
@@ -264,7 +264,7 @@ public class Panel_Select extends JPanel {
 		public ClickPanel(String name, int type) {
 			this.setSize(140, 60);
 			this.setCursor(new Cursor(Cursor.HAND_CURSOR));
-			Font f = new Font("����", Font.BOLD, 40);
+			Font f = new Font("????", Font.BOLD, 40);
 			text.setFont(f);
 			text.setForeground(Color.white);
 			text.setText(name);
@@ -333,7 +333,7 @@ public class Panel_Select extends JPanel {
 					String id = pp.getPp().getId();
 					AbstractPlayer p = new Player(id);
 					list.add(0,p);
-					System.out.println("����"+p.getInfo().getName());
+					System.out.println("????"+p.getInfo().getName());
 				}
 				ModuleManagement.reset();
 				Frame_Main.me.loadMain();
@@ -342,7 +342,7 @@ public class Panel_Select extends JPanel {
 		};
 
 		/*
-		 * ����
+		 * ????
 		 */
 		class MyClickListen extends MouseAdapter {
 

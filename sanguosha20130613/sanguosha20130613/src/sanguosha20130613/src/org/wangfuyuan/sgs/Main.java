@@ -6,15 +6,15 @@ import org.wangfuyuan.sgs.family.FamilyRole;
 import org.wangfuyuan.sgs.gui.Frame_Main;
 import org.wangfuyuan.sgs.gui.start.Frame_Load;
 /**
- * ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+ * ???????
  * 
  * @author wangfuyuan
- * @authorID Ë®ï¿½Â·ï¿½Ëªï¿½ï¿½
+ * @authorID ??¡¤????
  * @version alpha-0.5.11
  */
 public class Main {
 	public static String version = "alpha-0.5.11";
-	//ï¿½Ç·ï¿½ï¿½ï¿½É¼ï¿½ï¿½ï¿½
+	//?????????
 	public static boolean isFinished;
 	
 	public static void main(String[] args) {
@@ -23,67 +23,67 @@ public class Main {
 		new Thread(new Runnable() {
 			@Override
 			public void run() {				
-				//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+				//????????
 				new Frame_Load();
 			}
 		}).start();
-		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+		//??????
 		new Frame_Main();
 	}
 	
 	private static void initDefaultFamilies() {
 		FamilyManagement fm = FamilyManagement.getInstance();
 		
-		Family family1 = fm.createFamily("ä¸‰å›½è‹±è±ª", "leader_001", "æ›¹æ“");
+		Family family1 = fm.createFamily("Èı¹úÓ¢ºÀ", "leader_001", "²Ü²Ù");
 		if (family1 != null) {
-			family1.addMember("member_001", "å¤ä¾¯æƒ‡");
-			family1.addMember("member_002", "å¸é©¬æ‡¿");
-			family1.addMember("member_003", "éƒ­å˜‰");
+			family1.addMember("member_001", "ÏÄºîª");
+			family1.addMember("member_002", "Ë¾ÂíÜ²");
+			family1.addMember("member_003", "¹ù¼Î");
 			family1.setMemberRole("member_001", FamilyRole.ELDER);
 			family1.addSharedHero("caocao");
 			family1.addSharedHero("simayi");
 			family1.addExp(1500);
-			family1.getChatRoom().addMessage("æ›¹æ“", "æ¬¢è¿å¤§å®¶åŠ å…¥ä¸‰å›½è‹±è±ªå®¶æ—ï¼");
-			family1.getChatRoom().addMessage("å¤ä¾¯æƒ‡", "æ—é•¿å¥½ï¼æˆ‘æ¥æŠ¥åˆ°äº†ï¼");
-			family1.getChatRoom().addMessage("ç³»ç»Ÿ", "å®¶æ—å‡çº§åˆ°2çº§ï¼æˆå‘˜ä¸Šé™å¢åŠ åˆ°25äºº");
+			family1.getChatRoom().addMessage("²Ü²Ù", "»¶Ó­´ó¼Ò¼ÓÈëÈı¹úÓ¢ºÀ¼Ò×å£¡");
+			family1.getChatRoom().addMessage("ÏÄºîª", "×å³¤ºÃ£¡ÎÒÀ´±¨µ½ÁË£¡");
+			family1.getChatRoom().addMessage("ÏµÍ³", "¼Ò×åÉı¼¶µ½2¼¶£¡³ÉÔ±ÉÏÏŞÔö¼Óµ½25ÈË");
 		}
 		
-		Family family2 = fm.createFamily("èœ€æ±‰å¿ ä¹‰", "leader_002", "åˆ˜å¤‡");
+		Family family2 = fm.createFamily("ÊñººÖÒÒå", "leader_002", "Áõ±¸");
 		if (family2 != null) {
-			family2.addMember("member_004", "å…³ç¾½");
-			family2.addMember("member_005", "å¼ é£");
-			family2.addMember("member_006", "è¯¸è‘›äº®");
-			family2.addMember("member_007", "èµµäº‘");
+			family2.addMember("member_004", "¹ØÓğ");
+			family2.addMember("member_005", "ÕÅ·É");
+			family2.addMember("member_006", "Öî¸ğÁÁ");
+			family2.addMember("member_007", "ÕÔÔÆ");
 			family2.setMemberRole("member_004", FamilyRole.ELDER);
 			family2.setMemberRole("member_006", FamilyRole.ELDER);
 			family2.addSharedHero("liubei");
 			family2.addSharedHero("guanyu");
 			family2.addSharedHero("zhugeliang");
 			family2.addExp(2500);
-			family2.getChatRoom().addMessage("åˆ˜å¤‡", "åŒ¡æ‰¶æ±‰å®¤ï¼Œè¿˜äºæ—§éƒ½ï¼");
-			family2.getChatRoom().addMessage("å…³ç¾½", "æŸæ„¿æ•ˆçŠ¬é©¬ä¹‹åŠ³ï¼");
-			family2.getChatRoom().addMessage("å¼ é£", "ä¿ºä¹Ÿä¸€æ ·ï¼");
+			family2.getChatRoom().addMessage("Áõ±¸", "¿ï·öººÊÒ£¬»¹ÓÚ¾É¶¼£¡");
+			family2.getChatRoom().addMessage("¹ØÓğ", "Ä³Ô¸Ğ§È®ÂíÖ®ÀÍ£¡");
+			family2.getChatRoom().addMessage("ÕÅ·É", "°³Ò²Ò»Ñù£¡");
 		}
 		
-		Family family3 = fm.createFamily("æ±Ÿä¸œéœ¸ä¸š", "leader_003", "å­™æƒ");
+		Family family3 = fm.createFamily("½­¶«°ÔÒµ", "leader_003", "ËïÈ¨");
 		if (family3 != null) {
-			family3.addMember("member_008", "å‘¨ç‘œ");
-			family3.addMember("member_009", "ç”˜å®");
+			family3.addMember("member_008", "ÖÜè¤");
+			family3.addMember("member_009", "¸ÊÄş");
 			family3.setMemberRole("member_008", FamilyRole.ELDER);
 			family3.addSharedHero("sunquan");
 			family3.addSharedHero("zhouyu");
-			family3.getChatRoom().addMessage("å­™æƒ", "æ±Ÿä¸œåŸºä¸šï¼Œä¸‰ä¸–ç»è¥ï¼");
-			family3.getChatRoom().addMessage("å‘¨ç‘œ", "æ—¢ç”Ÿç‘œï¼Œä½•ç”Ÿäº®...");
+			family3.getChatRoom().addMessage("ËïÈ¨", "½­¶«»ùÒµ£¬ÈıÊÀ¾­Óª£¡");
+			family3.getChatRoom().addMessage("ÖÜè¤", "¼ÈÉúè¤£¬ºÎÉúÁÁ...");
 		}
 		
-		Family family4 = fm.createFamily("ä¹±ä¸–ç¾¤é›„", "leader_004", "å•å¸ƒ");
+		Family family4 = fm.createFamily("ÂÒÊÀÈºĞÛ", "leader_004", "ÂÀ²¼");
 		if (family4 != null) {
-			family4.addMember("member_010", "è²‚è‰");
-			family4.addMember("member_011", "åä½—");
+			family4.addMember("member_010", "õõ²õ");
+			family4.addMember("member_011", "»ªÙ¢");
 			family4.addSharedHero("lvbu");
-			family4.getChatRoom().addMessage("å•å¸ƒ", "äººä¸­å•å¸ƒï¼Œé©¬ä¸­èµ¤å…”ï¼");
+			family4.getChatRoom().addMessage("ÂÀ²¼", "ÈËÖĞÂÀ²¼£¬ÂíÖĞ³àÍÃ£¡");
 		}
 		
-		System.out.println("é»˜è®¤å®¶æ—åˆå§‹åŒ–å®Œæˆï¼Œå…±åˆ›å»º " + fm.getFamilyCount() + " ä¸ªå®¶æ—");
+		System.out.println("Ä¬ÈÏ¼Ò×å³õÊ¼»¯Íê³É£¬¹²´´½¨ " + fm.getFamilyCount() + " ¸ö¼Ò×å");
 	}
 }

@@ -29,7 +29,7 @@ public class Panel_FamilyMain extends JPanel {
     private static final long serialVersionUID = 1L;
 
     private String currentPlayerId = "player_001";
-    private String currentPlayerName = "ç©å®¶1";
+    private String currentPlayerName = "Íæ¼Ò1";
 
     private JTabbedPane tabbedPane;
     private Panel_FamilyList familyListPanel;
@@ -50,7 +50,7 @@ public class Panel_FamilyMain extends JPanel {
         tabbedPane = new JTabbedPane();
         tabbedPane.setSize(Const_UI.FRAME_WIDTH - 20, Const_UI.FRAME_HEIGHT - 80);
         tabbedPane.setLocation(10, 10);
-        tabbedPane.setFont(new Font("å®‹ä½“", Font.BOLD, 16));
+        tabbedPane.setFont(new Font("ËÎÌå", Font.BOLD, 16));
         tabbedPane.setBackground(Color.BLACK);
         tabbedPane.setForeground(Color.WHITE);
 
@@ -59,10 +59,10 @@ public class Panel_FamilyMain extends JPanel {
         createFamilyPanel = new Panel_CreateFamily();
         chatPanel = new Panel_FamilyChat();
 
-        tabbedPane.addTab("å®¶æ—åˆ—è¡¨", familyListPanel);
-        tabbedPane.addTab("æˆ‘çš„å®¶æ—", myFamilyPanel);
-        tabbedPane.addTab("åˆ›å»ºå®¶æ—", createFamilyPanel);
-        tabbedPane.addTab("å®¶æ—èŠå¤©", chatPanel);
+        tabbedPane.addTab("¼Ò×åÁĞ±í", familyListPanel);
+        tabbedPane.addTab("ÎÒµÄ¼Ò×å", myFamilyPanel);
+        tabbedPane.addTab("´´½¨¼Ò×å", createFamilyPanel);
+        tabbedPane.addTab("¼Ò×åÁÄÌì", chatPanel);
 
         add(tabbedPane);
 
@@ -77,10 +77,10 @@ public class Panel_FamilyMain extends JPanel {
         Family myFamily = FamilyManagement.getInstance().getFamilyByPlayer(currentPlayerId);
         if (myFamily != null) {
             tabbedPane.setEnabledAt(2, false);
-            tabbedPane.setTitleAt(2, "åˆ›å»ºå®¶æ—(å·²åŠ å…¥)");
+            tabbedPane.setTitleAt(2, "´´½¨¼Ò×å(ÒÑ¼ÓÈë)");
         } else {
             tabbedPane.setEnabledAt(2, true);
-            tabbedPane.setTitleAt(2, "åˆ›å»ºå®¶æ—");
+            tabbedPane.setTitleAt(2, "´´½¨¼Ò×å");
         }
     }
 
@@ -104,7 +104,7 @@ public class Panel_FamilyMain extends JPanel {
         }
 
         private void initComponents() {
-            String[] columnNames = {"å®¶æ—åç§°", "æ—é•¿", "ç­‰çº§", "æˆå‘˜æ•°", "èƒœç‡"};
+            String[] columnNames = {"¼Ò×åÃû³Æ", "×å³¤", "µÈ¼¶", "³ÉÔ±Êı", "Ê¤ÂÊ"};
             tableModel = new DefaultTableModel(columnNames, 0) {
                 private static final long serialVersionUID = 1L;
                 public boolean isCellEditable(int row, int column) {
@@ -113,7 +113,7 @@ public class Panel_FamilyMain extends JPanel {
             };
 
             familyTable = new JTable(tableModel);
-            familyTable.setFont(new Font("å®‹ä½“", Font.PLAIN, 14));
+            familyTable.setFont(new Font("ËÎÌå", Font.PLAIN, 14));
             familyTable.setRowHeight(25);
             familyTable.setBackground(new Color(50, 50, 50));
             familyTable.setForeground(Color.WHITE);
@@ -125,18 +125,18 @@ public class Panel_FamilyMain extends JPanel {
             scrollPane.getViewport().setBackground(new Color(30, 30, 30));
             scrollPane.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createLineBorder(Color.GRAY), 
-                "æ‰€æœ‰å®¶æ—", 
+                "ËùÓĞ¼Ò×å", 
                 TitledBorder.LEFT, 
                 TitledBorder.TOP, 
-                new Font("å®‹ä½“", Font.BOLD, 16), 
+                new Font("ËÎÌå", Font.BOLD, 16), 
                 Color.WHITE));
 
             add(scrollPane);
 
-            refreshBtn = new JButton("åˆ·æ–°åˆ—è¡¨");
+            refreshBtn = new JButton("Ë¢ĞÂÁĞ±í");
             refreshBtn.setSize(120, 40);
             refreshBtn.setLocation(20, 440);
-            refreshBtn.setFont(new Font("å®‹ä½“", Font.BOLD, 16));
+            refreshBtn.setFont(new Font("ËÎÌå", Font.BOLD, 16));
             refreshBtn.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     refresh();
@@ -144,10 +144,10 @@ public class Panel_FamilyMain extends JPanel {
             });
             add(refreshBtn);
 
-            joinBtn = new JButton("ç”³è¯·åŠ å…¥");
+            joinBtn = new JButton("ÉêÇë¼ÓÈë");
             joinBtn.setSize(120, 40);
             joinBtn.setLocation(160, 440);
-            joinBtn.setFont(new Font("å®‹ä½“", Font.BOLD, 16));
+            joinBtn.setFont(new Font("ËÎÌå", Font.BOLD, 16));
             joinBtn.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     joinSelectedFamily();
@@ -161,8 +161,8 @@ public class Panel_FamilyMain extends JPanel {
             List<Family> families = FamilyManagement.getInstance().getAllFamilies();
             for (Family family : families) {
                 FamilyMember leader = family.getLeader();
-                String leaderName = leader != null ? leader.getPlayerName() : "æ— ";
-                String winRate = family.getBattleWinCount() + "èƒœ/" + family.getBattleLoseCount() + "è´Ÿ";
+                String leaderName = leader != null ? leader.getPlayerName() : "ÎŞ";
+                String winRate = family.getBattleWinCount() + "Ê¤/" + family.getBattleLoseCount() + "¸º";
                 Object[] row = {
                     family.getFamilyName(),
                     leaderName,
@@ -177,13 +177,13 @@ public class Panel_FamilyMain extends JPanel {
         private void joinSelectedFamily() {
             int selectedRow = familyTable.getSelectedRow();
             if (selectedRow < 0) {
-                JOptionPane.showMessageDialog(this, "è¯·å…ˆé€‰æ‹©ä¸€ä¸ªå®¶æ—ï¼", "æç¤º", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "ÇëÏÈÑ¡ÔñÒ»¸ö¼Ò×å£¡", "ÌáÊ¾", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
             Family myFamily = FamilyManagement.getInstance().getFamilyByPlayer(currentPlayerId);
             if (myFamily != null) {
-                JOptionPane.showMessageDialog(this, "æ‚¨å·²ç»åŠ å…¥äº†å®¶æ—ï¼", "æç¤º", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "ÄúÒÑ¾­¼ÓÈëÁË¼Ò×å£¡", "ÌáÊ¾", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
@@ -194,10 +194,10 @@ public class Panel_FamilyMain extends JPanel {
                     boolean success = FamilyManagement.getInstance().joinFamily(
                         family.getFamilyId(), currentPlayerId, currentPlayerName);
                     if (success) {
-                        JOptionPane.showMessageDialog(this, "æˆåŠŸåŠ å…¥å®¶æ—ï¼š" + familyName, "æˆåŠŸ", JOptionPane.INFORMATION_MESSAGE);
+                        JOptionPane.showMessageDialog(this, "³É¹¦¼ÓÈë¼Ò×å£º" + familyName, "³É¹¦", JOptionPane.INFORMATION_MESSAGE);
                         refreshPanels();
                     } else {
-                        JOptionPane.showMessageDialog(this, "åŠ å…¥å®¶æ—å¤±è´¥ï¼", "é”™è¯¯", JOptionPane.ERROR_MESSAGE);
+                        JOptionPane.showMessageDialog(this, "¼ÓÈë¼Ò×åÊ§°Ü£¡", "´íÎó", JOptionPane.ERROR_MESSAGE);
                     }
                     break;
                 }
@@ -233,44 +233,44 @@ public class Panel_FamilyMain extends JPanel {
             infoPanel.setBackground(new Color(40, 40, 40, 200));
             infoPanel.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createLineBorder(Color.GRAY), 
-                "å®¶æ—ä¿¡æ¯", 
+                "¼Ò×åĞÅÏ¢", 
                 TitledBorder.LEFT, 
                 TitledBorder.TOP, 
-                new Font("å®‹ä½“", Font.BOLD, 16), 
+                new Font("ËÎÌå", Font.BOLD, 16), 
                 Color.WHITE));
 
-            Font labelFont = new Font("å®‹ä½“", Font.BOLD, 14);
+            Font labelFont = new Font("ËÎÌå", Font.BOLD, 14);
             Color labelColor = Color.WHITE;
 
-            familyNameLabel = new JLabel("å®¶æ—åç§°ï¼šæš‚æ— å®¶æ—");
+            familyNameLabel = new JLabel("¼Ò×åÃû³Æ£ºÔİÎŞ¼Ò×å");
             familyNameLabel.setFont(labelFont);
             familyNameLabel.setForeground(labelColor);
             familyNameLabel.setLocation(20, 30);
             familyNameLabel.setSize(300, 25);
             infoPanel.add(familyNameLabel);
 
-            familyLevelLabel = new JLabel("å®¶æ—ç­‰çº§ï¼š1çº§");
+            familyLevelLabel = new JLabel("¼Ò×åµÈ¼¶£º1¼¶");
             familyLevelLabel.setFont(labelFont);
             familyLevelLabel.setForeground(labelColor);
             familyLevelLabel.setLocation(350, 30);
             familyLevelLabel.setSize(150, 25);
             infoPanel.add(familyLevelLabel);
 
-            leaderLabel = new JLabel("æ—é•¿ï¼šæš‚æ— ");
+            leaderLabel = new JLabel("×å³¤£ºÔİÎŞ");
             leaderLabel.setFont(labelFont);
             leaderLabel.setForeground(labelColor);
             leaderLabel.setLocation(20, 60);
             leaderLabel.setSize(300, 25);
             infoPanel.add(leaderLabel);
 
-            memberCountLabel = new JLabel("æˆå‘˜æ•°ï¼š0/20");
+            memberCountLabel = new JLabel("³ÉÔ±Êı£º0/20");
             memberCountLabel.setFont(labelFont);
             memberCountLabel.setForeground(labelColor);
             memberCountLabel.setLocation(350, 60);
             memberCountLabel.setSize(150, 25);
             infoPanel.add(memberCountLabel);
 
-            winRateLabel = new JLabel("æˆ˜ç»©ï¼š0èƒœ/0è´Ÿ");
+            winRateLabel = new JLabel("Õ½¼¨£º0Ê¤/0¸º");
             winRateLabel.setFont(labelFont);
             winRateLabel.setForeground(labelColor);
             winRateLabel.setLocation(20, 90);
@@ -279,7 +279,7 @@ public class Panel_FamilyMain extends JPanel {
 
             add(infoPanel);
 
-            String[] memberColumnNames = {"æˆå‘˜åç§°", "èŒä½", "è´¡çŒ®å€¼", "çŠ¶æ€"};
+            String[] memberColumnNames = {"³ÉÔ±Ãû³Æ", "Ö°Î»", "¹±Ï×Öµ", "×´Ì¬"};
             memberTableModel = new DefaultTableModel(memberColumnNames, 0) {
                 private static final long serialVersionUID = 1L;
                 public boolean isCellEditable(int row, int column) {
@@ -288,7 +288,7 @@ public class Panel_FamilyMain extends JPanel {
             };
 
             memberTable = new JTable(memberTableModel);
-            memberTable.setFont(new Font("å®‹ä½“", Font.PLAIN, 14));
+            memberTable.setFont(new Font("ËÎÌå", Font.PLAIN, 14));
             memberTable.setRowHeight(25);
             memberTable.setBackground(new Color(50, 50, 50));
             memberTable.setForeground(Color.WHITE);
@@ -300,17 +300,17 @@ public class Panel_FamilyMain extends JPanel {
             memberScrollPane.getViewport().setBackground(new Color(30, 30, 30));
             memberScrollPane.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createLineBorder(Color.GRAY), 
-                "æˆå‘˜åˆ—è¡¨", 
+                "³ÉÔ±ÁĞ±í", 
                 TitledBorder.LEFT, 
                 TitledBorder.TOP, 
-                new Font("å®‹ä½“", Font.BOLD, 16), 
+                new Font("ËÎÌå", Font.BOLD, 16), 
                 Color.WHITE));
             add(memberScrollPane);
 
-            leaveBtn = new JButton("ç¦»å¼€å®¶æ—");
+            leaveBtn = new JButton("Àë¿ª¼Ò×å");
             leaveBtn.setSize(120, 40);
             leaveBtn.setLocation(20, 430);
-            leaveBtn.setFont(new Font("å®‹ä½“", Font.BOLD, 14));
+            leaveBtn.setFont(new Font("ËÎÌå", Font.BOLD, 14));
             leaveBtn.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     leaveFamily();
@@ -318,10 +318,10 @@ public class Panel_FamilyMain extends JPanel {
             });
             add(leaveBtn);
 
-            promoteBtn = new JButton("ææ‹”ä¸ºæ—è€");
+            promoteBtn = new JButton("Ìá°ÎÎª×åÀÏ");
             promoteBtn.setSize(140, 40);
             promoteBtn.setLocation(160, 430);
-            promoteBtn.setFont(new Font("å®‹ä½“", Font.BOLD, 14));
+            promoteBtn.setFont(new Font("ËÎÌå", Font.BOLD, 14));
             promoteBtn.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     promoteMember();
@@ -329,10 +329,10 @@ public class Panel_FamilyMain extends JPanel {
             });
             add(promoteBtn);
 
-            demoteBtn = new JButton("é™ä¸ºæˆå‘˜");
+            demoteBtn = new JButton("½µÎª³ÉÔ±");
             demoteBtn.setSize(120, 40);
             demoteBtn.setLocation(320, 430);
-            demoteBtn.setFont(new Font("å®‹ä½“", Font.BOLD, 14));
+            demoteBtn.setFont(new Font("ËÎÌå", Font.BOLD, 14));
             demoteBtn.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     demoteMember();
@@ -340,10 +340,10 @@ public class Panel_FamilyMain extends JPanel {
             });
             add(demoteBtn);
 
-            battleBtn = new JButton("å‘èµ·å®¶æ—æˆ˜");
+            battleBtn = new JButton("·¢Æğ¼Ò×åÕ½");
             battleBtn.setSize(140, 40);
             battleBtn.setLocation(460, 430);
-            battleBtn.setFont(new Font("å®‹ä½“", Font.BOLD, 14));
+            battleBtn.setFont(new Font("ËÎÌå", Font.BOLD, 14));
             battleBtn.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
                     startFamilyBattle();
@@ -355,11 +355,11 @@ public class Panel_FamilyMain extends JPanel {
         public void refresh() {
             Family family = FamilyManagement.getInstance().getFamilyByPlayer(currentPlayerId);
             if (family == null) {
-                familyNameLabel.setText("å®¶æ—åç§°ï¼šæš‚æ— å®¶æ—");
-                familyLevelLabel.setText("å®¶æ—ç­‰çº§ï¼š--");
-                leaderLabel.setText("æ—é•¿ï¼š--");
-                memberCountLabel.setText("æˆå‘˜æ•°ï¼š--");
-                winRateLabel.setText("æˆ˜ç»©ï¼š--");
+                familyNameLabel.setText("¼Ò×åÃû³Æ£ºÔİÎŞ¼Ò×å");
+                familyLevelLabel.setText("¼Ò×åµÈ¼¶£º--");
+                leaderLabel.setText("×å³¤£º--");
+                memberCountLabel.setText("³ÉÔ±Êı£º--");
+                winRateLabel.setText("Õ½¼¨£º--");
                 memberTableModel.setRowCount(0);
                 leaveBtn.setEnabled(false);
                 promoteBtn.setEnabled(false);
@@ -369,17 +369,17 @@ public class Panel_FamilyMain extends JPanel {
             }
 
             FamilyMember leader = family.getLeader();
-            String leaderName = leader != null ? leader.getPlayerName() : "æ— ";
+            String leaderName = leader != null ? leader.getPlayerName() : "ÎŞ";
 
-            familyNameLabel.setText("å®¶æ—åç§°ï¼š" + family.getFamilyName());
-            familyLevelLabel.setText("å®¶æ—ç­‰çº§ï¼š" + family.getLevel() + "çº§");
-            leaderLabel.setText("æ—é•¿ï¼š" + leaderName);
-            memberCountLabel.setText("æˆå‘˜æ•°ï¼š" + family.getMemberCount() + "/" + family.getMaxMembers());
-            winRateLabel.setText("æˆ˜ç»©ï¼š" + family.getBattleWinCount() + "èƒœ/" + family.getBattleLoseCount() + "è´Ÿ");
+            familyNameLabel.setText("¼Ò×åÃû³Æ£º" + family.getFamilyName());
+            familyLevelLabel.setText("¼Ò×åµÈ¼¶£º" + family.getLevel() + "¼¶");
+            leaderLabel.setText("×å³¤£º" + leaderName);
+            memberCountLabel.setText("³ÉÔ±Êı£º" + family.getMemberCount() + "/" + family.getMaxMembers());
+            winRateLabel.setText("Õ½¼¨£º" + family.getBattleWinCount() + "Ê¤/" + family.getBattleLoseCount() + "¸º");
 
             memberTableModel.setRowCount(0);
             for (FamilyMember member : family.getMembers()) {
-                String status = member.isOnline() ? "åœ¨çº¿" : "ç¦»çº¿";
+                String status = member.isOnline() ? "ÔÚÏß" : "ÀëÏß";
                 Object[] row = {
                     member.getPlayerName(),
                     member.getRole().getName(),
@@ -400,15 +400,15 @@ public class Panel_FamilyMain extends JPanel {
 
         private void leaveFamily() {
             int result = JOptionPane.showConfirmDialog(this, 
-                "ç¡®å®šè¦ç¦»å¼€å®¶æ—å—ï¼Ÿ", "ç¡®è®¤", 
+                "È·¶¨ÒªÀë¿ª¼Ò×åÂğ£¿", "È·ÈÏ", 
                 JOptionPane.YES_NO_OPTION);
             if (result == JOptionPane.YES_OPTION) {
                 boolean success = FamilyManagement.getInstance().leaveFamily(currentPlayerId);
                 if (success) {
-                    JOptionPane.showMessageDialog(this, "å·²ç¦»å¼€å®¶æ—", "æˆåŠŸ", JOptionPane.INFORMATION_MESSAGE);
+                    JOptionPane.showMessageDialog(this, "ÒÑÀë¿ª¼Ò×å", "³É¹¦", JOptionPane.INFORMATION_MESSAGE);
                     refreshPanels();
                 } else {
-                    JOptionPane.showMessageDialog(this, "ç¦»å¼€å¤±è´¥ï¼æ—é•¿ä¸èƒ½ç¦»å¼€å®¶æ—", "é”™è¯¯", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(this, "Àë¿ªÊ§°Ü£¡×å³¤²»ÄÜÀë¿ª¼Ò×å", "´íÎó", JOptionPane.ERROR_MESSAGE);
                 }
             }
         }
@@ -416,7 +416,7 @@ public class Panel_FamilyMain extends JPanel {
         private void promoteMember() {
             int selectedRow = memberTable.getSelectedRow();
             if (selectedRow < 0) {
-                JOptionPane.showMessageDialog(this, "è¯·å…ˆé€‰æ‹©ä¸€ä¸ªæˆå‘˜ï¼", "æç¤º", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "ÇëÏÈÑ¡ÔñÒ»¸ö³ÉÔ±£¡", "ÌáÊ¾", JOptionPane.WARNING_MESSAGE);
                 return;
             }
             String memberName = (String) memberTableModel.getValueAt(selectedRow, 0);
@@ -425,16 +425,16 @@ public class Panel_FamilyMain extends JPanel {
                 for (FamilyMember member : family.getMembers()) {
                     if (member.getPlayerName().equals(memberName)) {
                         if (member.getRole().getLevel() >= 2) {
-                            JOptionPane.showMessageDialog(this, "è¯¥æˆå‘˜å·²ç»æ˜¯æ—è€æˆ–æ—é•¿ï¼", "æç¤º", JOptionPane.WARNING_MESSAGE);
+                            JOptionPane.showMessageDialog(this, "¸Ã³ÉÔ±ÒÑ¾­ÊÇ×åÀÏ»ò×å³¤£¡", "ÌáÊ¾", JOptionPane.WARNING_MESSAGE);
                             return;
                         }
                         boolean success = FamilyManagement.getInstance().setMemberRole(
                             currentPlayerId, member.getPlayerId(), org.wangfuyuan.sgs.family.FamilyRole.ELDER);
                         if (success) {
-                            JOptionPane.showMessageDialog(this, "ææ‹”æˆåŠŸï¼", "æˆåŠŸ", JOptionPane.INFORMATION_MESSAGE);
+                            JOptionPane.showMessageDialog(this, "Ìá°Î³É¹¦£¡", "³É¹¦", JOptionPane.INFORMATION_MESSAGE);
                             refresh();
                         } else {
-                            JOptionPane.showMessageDialog(this, "ææ‹”å¤±è´¥ï¼æ‚¨æ²¡æœ‰æƒé™", "é”™è¯¯", JOptionPane.ERROR_MESSAGE);
+                            JOptionPane.showMessageDialog(this, "Ìá°ÎÊ§°Ü£¡ÄúÃ»ÓĞÈ¨ÏŞ", "´íÎó", JOptionPane.ERROR_MESSAGE);
                         }
                         break;
                     }
@@ -445,7 +445,7 @@ public class Panel_FamilyMain extends JPanel {
         private void demoteMember() {
             int selectedRow = memberTable.getSelectedRow();
             if (selectedRow < 0) {
-                JOptionPane.showMessageDialog(this, "è¯·å…ˆé€‰æ‹©ä¸€ä¸ªæˆå‘˜ï¼", "æç¤º", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "ÇëÏÈÑ¡ÔñÒ»¸ö³ÉÔ±£¡", "ÌáÊ¾", JOptionPane.WARNING_MESSAGE);
                 return;
             }
             String memberName = (String) memberTableModel.getValueAt(selectedRow, 0);
@@ -454,16 +454,16 @@ public class Panel_FamilyMain extends JPanel {
                 for (FamilyMember member : family.getMembers()) {
                     if (member.getPlayerName().equals(memberName)) {
                         if (member.getRole().getLevel() <= 1) {
-                            JOptionPane.showMessageDialog(this, "è¯¥æˆå‘˜å·²ç»æ˜¯æ™®é€šæˆå‘˜ï¼", "æç¤º", JOptionPane.WARNING_MESSAGE);
+                            JOptionPane.showMessageDialog(this, "¸Ã³ÉÔ±ÒÑ¾­ÊÇÆÕÍ¨³ÉÔ±£¡", "ÌáÊ¾", JOptionPane.WARNING_MESSAGE);
                             return;
                         }
                         boolean success = FamilyManagement.getInstance().setMemberRole(
                             currentPlayerId, member.getPlayerId(), org.wangfuyuan.sgs.family.FamilyRole.MEMBER);
                         if (success) {
-                            JOptionPane.showMessageDialog(this, "é™èŒæˆåŠŸï¼", "æˆåŠŸ", JOptionPane.INFORMATION_MESSAGE);
+                            JOptionPane.showMessageDialog(this, "½µÖ°³É¹¦£¡", "³É¹¦", JOptionPane.INFORMATION_MESSAGE);
                             refresh();
                         } else {
-                            JOptionPane.showMessageDialog(this, "é™èŒå¤±è´¥ï¼æ‚¨æ²¡æœ‰æƒé™", "é”™è¯¯", JOptionPane.ERROR_MESSAGE);
+                            JOptionPane.showMessageDialog(this, "½µÖ°Ê§°Ü£¡ÄúÃ»ÓĞÈ¨ÏŞ", "´íÎó", JOptionPane.ERROR_MESSAGE);
                         }
                         break;
                     }
@@ -476,7 +476,7 @@ public class Panel_FamilyMain extends JPanel {
             Family myFamily = FamilyManagement.getInstance().getFamilyByPlayer(currentPlayerId);
             
             if (families.size() < 2) {
-                JOptionPane.showMessageDialog(this, "æ²¡æœ‰å…¶ä»–å®¶æ—å¯ä»¥æŒ‘æˆ˜ï¼", "æç¤º", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Ã»ÓĞÆäËû¼Ò×å¿ÉÒÔÌôÕ½£¡", "ÌáÊ¾", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
@@ -489,13 +489,13 @@ public class Panel_FamilyMain extends JPanel {
             }
 
             if (familyNames.length == 0) {
-                JOptionPane.showMessageDialog(this, "æ²¡æœ‰å…¶ä»–å®¶æ—å¯ä»¥æŒ‘æˆ˜ï¼", "æç¤º", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Ã»ÓĞÆäËû¼Ò×å¿ÉÒÔÌôÕ½£¡", "ÌáÊ¾", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
             String selected = (String) JOptionPane.showInputDialog(this, 
-                "é€‰æ‹©è¦æŒ‘æˆ˜çš„å®¶æ—ï¼š", 
-                "å‘èµ·å®¶æ—æˆ˜", 
+                "Ñ¡ÔñÒªÌôÕ½µÄ¼Ò×å£º", 
+                "·¢Æğ¼Ò×åÕ½", 
                 JOptionPane.QUESTION_MESSAGE, 
                 null, 
                 familyNames, 
@@ -508,12 +508,12 @@ public class Panel_FamilyMain extends JPanel {
                             myFamily.getFamilyId(), family.getFamilyId());
                         if (battle != null) {
                             StringBuilder sb = new StringBuilder();
-                            sb.append("å®¶æ—æˆ˜ç»“æœï¼š\n\n");
+                            sb.append("¼Ò×åÕ½½á¹û£º\n\n");
                             for (String log : battle.getBattleLog()) {
                                 sb.append(log).append("\n");
                             }
-                            sb.append("\nè·èƒœå®¶æ—ï¼š").append(battle.getWinnerFamilyName());
-                            JOptionPane.showMessageDialog(this, sb.toString(), "æˆ˜æ–—ç»“æœ", JOptionPane.INFORMATION_MESSAGE);
+                            sb.append("\n»ñÊ¤¼Ò×å£º").append(battle.getWinnerFamilyName());
+                            JOptionPane.showMessageDialog(this, sb.toString(), "Õ½¶·½á¹û", JOptionPane.INFORMATION_MESSAGE);
                             refresh();
                         }
                         break;
@@ -535,35 +535,35 @@ public class Panel_FamilyMain extends JPanel {
         }
 
         private void initComponents() {
-            JLabel titleLabel = new JLabel("åˆ›å»ºæ–°å®¶æ—");
-            titleLabel.setFont(new Font("å®‹ä½“", Font.BOLD, 24));
+            JLabel titleLabel = new JLabel("´´½¨ĞÂ¼Ò×å");
+            titleLabel.setFont(new Font("ËÎÌå", Font.BOLD, 24));
             titleLabel.setForeground(Color.WHITE);
             titleLabel.setLocation(300, 50);
             titleLabel.setSize(200, 40);
             add(titleLabel);
 
-            JLabel nameLabel = new JLabel("å®¶æ—åç§°ï¼š");
-            nameLabel.setFont(new Font("å®‹ä½“", Font.BOLD, 18));
+            JLabel nameLabel = new JLabel("¼Ò×åÃû³Æ£º");
+            nameLabel.setFont(new Font("ËÎÌå", Font.BOLD, 18));
             nameLabel.setForeground(Color.WHITE);
             nameLabel.setLocation(200, 150);
             nameLabel.setSize(120, 30);
             add(nameLabel);
 
             nameField = new JTextField();
-            nameField.setFont(new Font("å®‹ä½“", Font.PLAIN, 16));
+            nameField.setFont(new Font("ËÎÌå", Font.PLAIN, 16));
             nameField.setLocation(320, 150);
             nameField.setSize(250, 35);
             add(nameField);
 
-            JLabel hintLabel = new JLabel("ï¼ˆæ³¨æ„ï¼šåˆ›å»ºå®¶æ—åæ‚¨å°†æˆä¸ºæ—é•¿ï¼‰");
-            hintLabel.setFont(new Font("å®‹ä½“", Font.PLAIN, 14));
+            JLabel hintLabel = new JLabel("£¨×¢Òâ£º´´½¨¼Ò×åºóÄú½«³ÉÎª×å³¤£©");
+            hintLabel.setFont(new Font("ËÎÌå", Font.PLAIN, 14));
             hintLabel.setForeground(Color.YELLOW);
             hintLabel.setLocation(280, 200);
             hintLabel.setSize(300, 25);
             add(hintLabel);
 
-            createBtn = new JButton("åˆ›å»ºå®¶æ—");
-            createBtn.setFont(new Font("å®‹ä½“", Font.BOLD, 18));
+            createBtn = new JButton("´´½¨¼Ò×å");
+            createBtn.setFont(new Font("ËÎÌå", Font.BOLD, 18));
             createBtn.setLocation(300, 280);
             createBtn.setSize(180, 50);
             createBtn.addActionListener(new ActionListener() {
@@ -577,28 +577,28 @@ public class Panel_FamilyMain extends JPanel {
         private void createFamily() {
             String familyName = nameField.getText().trim();
             if (familyName.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "è¯·è¾“å…¥å®¶æ—åç§°ï¼", "æç¤º", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "ÇëÊäÈë¼Ò×åÃû³Æ£¡", "ÌáÊ¾", JOptionPane.WARNING_MESSAGE);
                 return;
             }
             if (familyName.length() < 2 || familyName.length() > 10) {
-                JOptionPane.showMessageDialog(this, "å®¶æ—åç§°é•¿åº¦å¿…é¡»åœ¨2-10ä¸ªå­—ç¬¦ä¹‹é—´ï¼", "æç¤º", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "¼Ò×åÃû³Æ³¤¶È±ØĞëÔÚ2-10¸ö×Ö·ûÖ®¼ä£¡", "ÌáÊ¾", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
             Family myFamily = FamilyManagement.getInstance().getFamilyByPlayer(currentPlayerId);
             if (myFamily != null) {
-                JOptionPane.showMessageDialog(this, "æ‚¨å·²ç»åŠ å…¥äº†å®¶æ—ï¼Œä¸èƒ½å†åˆ›å»ºæ–°å®¶æ—ï¼", "æç¤º", JOptionPane.WARNING_MESSAGE);
+                JOptionPane.showMessageDialog(this, "ÄúÒÑ¾­¼ÓÈëÁË¼Ò×å£¬²»ÄÜÔÙ´´½¨ĞÂ¼Ò×å£¡", "ÌáÊ¾", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
             Family newFamily = FamilyManagement.getInstance().createFamily(
                 familyName, currentPlayerId, currentPlayerName);
             if (newFamily != null) {
-                JOptionPane.showMessageDialog(this, "æˆåŠŸåˆ›å»ºå®¶æ—ï¼š" + familyName, "æˆåŠŸ", JOptionPane.INFORMATION_MESSAGE);
+                JOptionPane.showMessageDialog(this, "³É¹¦´´½¨¼Ò×å£º" + familyName, "³É¹¦", JOptionPane.INFORMATION_MESSAGE);
                 nameField.setText("");
                 refreshPanels();
             } else {
-                JOptionPane.showMessageDialog(this, "åˆ›å»ºå®¶æ—å¤±è´¥ï¼å®¶æ—åç§°å¯èƒ½å·²å­˜åœ¨", "é”™è¯¯", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "´´½¨¼Ò×åÊ§°Ü£¡¼Ò×åÃû³Æ¿ÉÄÜÒÑ´æÔÚ", "´íÎó", JOptionPane.ERROR_MESSAGE);
             }
         }
     }
@@ -618,7 +618,7 @@ public class Panel_FamilyMain extends JPanel {
         private void initComponents() {
             chatArea = new javax.swing.JTextArea();
             chatArea.setEditable(false);
-            chatArea.setFont(new Font("å®‹ä½“", Font.PLAIN, 14));
+            chatArea.setFont(new Font("ËÎÌå", Font.PLAIN, 14));
             chatArea.setBackground(new Color(40, 40, 40));
             chatArea.setForeground(Color.WHITE);
             chatArea.setLineWrap(true);
@@ -629,21 +629,21 @@ public class Panel_FamilyMain extends JPanel {
             chatScrollPane.getViewport().setBackground(new Color(30, 30, 30));
             chatScrollPane.setBorder(BorderFactory.createTitledBorder(
                 BorderFactory.createLineBorder(Color.GRAY), 
-                "å®¶æ—èŠå¤©å®¤", 
+                "¼Ò×åÁÄÌìÊÒ", 
                 TitledBorder.LEFT, 
                 TitledBorder.TOP, 
-                new Font("å®‹ä½“", Font.BOLD, 16), 
+                new Font("ËÎÌå", Font.BOLD, 16), 
                 Color.WHITE));
             add(chatScrollPane);
 
             inputField = new JTextField();
-            inputField.setFont(new Font("å®‹ä½“", Font.PLAIN, 14));
+            inputField.setFont(new Font("ËÎÌå", Font.PLAIN, 14));
             inputField.setSize(550, 40);
             inputField.setLocation(20, 420);
             add(inputField);
 
-            sendBtn = new JButton("å‘é€");
-            sendBtn.setFont(new Font("å®‹ä½“", Font.BOLD, 16));
+            sendBtn = new JButton("·¢ËÍ");
+            sendBtn.setFont(new Font("ËÎÌå", Font.BOLD, 16));
             sendBtn.setSize(130, 40);
             sendBtn.setLocation(590, 420);
             sendBtn.addActionListener(new ActionListener() {
@@ -657,7 +657,7 @@ public class Panel_FamilyMain extends JPanel {
         public void refresh() {
             Family family = FamilyManagement.getInstance().getFamilyByPlayer(currentPlayerId);
             if (family == null) {
-                chatArea.setText("æ‚¨è¿˜æ²¡æœ‰åŠ å…¥ä»»ä½•å®¶æ—ï¼Œè¯·å…ˆåŠ å…¥æˆ–åˆ›å»ºä¸€ä¸ªå®¶æ—ã€‚\n");
+                chatArea.setText("Äú»¹Ã»ÓĞ¼ÓÈëÈÎºÎ¼Ò×å£¬ÇëÏÈ¼ÓÈë»ò´´½¨Ò»¸ö¼Ò×å¡£\n");
                 inputField.setEnabled(false);
                 sendBtn.setEnabled(false);
                 return;
